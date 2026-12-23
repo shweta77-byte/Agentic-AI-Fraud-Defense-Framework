@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from app.models import Decision, Feedback, Transaction
-from app.services.orchestrator import FraudDefenseOrchestrator
+from app.services.orchestrator import FraudDefenseOrchestrator, TransactionIdConflictError
 
 app = FastAPI(
     title="Agentic AI Fraud Defense Framework",
@@ -16,7 +16,10 @@ def health():
 
 @app.post("/v1/transactions/evaluate", response_model=Decision)
 def evaluate(tx: Transaction):
-    return engine.evaluate(tx)
+    try:
+        return engine.evaluate(tx)
+    except TransactionIdConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 @app.post("/v1/feedback")
 def feedback(item: Feedback):
