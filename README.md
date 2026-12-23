@@ -1,110 +1,264 @@
-Agentic AI Fraud Defense
-
 # Agentic AI Fraud Defense Framework
-A runnable research prototype that operationalizes the five-layer architecture proposed in the paper “A Framework for Agentic AI-Driven Financial Fraud Detection, Investigation, and Risk Mitigation in Real-Time Payment Ecosystems.”
 
-Scope: This repository is a research/demo implementation. It is not a production payment system, does not process real financial data, and does not claim the illustrative performance figures from the paper as measured results.
+<p align="center">
+  <img src="assets/fraud-defense-hero.gif" alt="Agentic AI Fraud Defense cybersecurity animation" width="100%">
+</p>
 
-Architecture
-Agentic AI Fraud Defense Architecture
+<h3 align="center">
+  Intelligent Fraud Detection. Explainable Decisions. Human-Governed AI.
+</h3>
 
-The implementation mirrors the paper's five layers:
+<p align="center">
+  An extended research prototype exploring agentic AI for financial fraud detection, investigation and risk mitigation.
+</p>
 
-L1 — Real-Time Ingestion
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Agentic_AI-Orchestration-087EA4" alt="Agentic AI">
+  <img src="https://img.shields.io/badge/Security-Human--Governed-16A085" alt="Human governed">
+  <img src="https://img.shields.io/badge/Status-Research_Prototype-64748B" alt="Research prototype">
+</p>
 
-Receives payment events, device signals, and KYC-related fields.
-Demo implementation exposes a FastAPI endpoint and an in-memory event stream abstraction.
-L2 — Feature & Graph Store
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#key-capabilities">Features</a> •
+  <a href="#getting-started">Installation</a> •
+  <a href="#api-reference">API</a> •
+  <a href="#testing">Testing</a>
+</p>
 
-Builds transaction velocity, amount deviation, geolocation/device consistency, and recent-history features.
-Maintains an account-device-merchant-counterparty transaction graph.
-L3 — Detection & Reasoning
+---
 
-Tabular scorer: fast feature-based risk score.
-Sequence scorer: behavioral deviation over recent account activity.
-Graph scorer: relational risk based on suspicious neighborhoods and shared entities.
-Explainer: produces human-readable reasons for the composite score.
-L4 — Agentic Orchestration
+## Overview
 
-Triage Agent: ranks and routes alerts.
-Investigator Agent: gathers graph, device, and historical evidence.
-Response Agent: selects a proportionate action: RELEASE, STEP_UP, SOFT_HOLD, or ESCALATE.
-L5 — Governance & Risk
+Financial fraud is becoming increasingly complex as digital payment ecosystems grow. Traditional rule-based systems can struggle to identify coordinated suspicious behavior, evolving transaction patterns and relationships between seemingly unrelated entities.
 
-Policy guardrails bound autonomous actions.
-Every decision is written to an audit trail.
-High-impact cases can be forced to human review.
-Analyst feedback can be fed back into the system.
-The closed loop is:
+The **Agentic AI Fraud Defense Framework** explores a layered approach to financial fraud detection by combining multiple detection signals, graph-based investigation, specialized AI agents and governance policies.
 
-Sense → Reason → Decide → Act → Learn
+This repository extends an existing research prototype based on the five-layer architecture proposed in:
 
-Why this repository is useful
-This project converts a conceptual research framework into an executable software artifact that demonstrates:
+*“A Framework for Agentic AI-Driven Financial Fraud Detection, Investigation, and Risk Mitigation in Real-Time Payment Ecosystems.”*
 
-layered fraud-defense architecture;
-low-latency-oriented decision flow;
-graph-aware investigation;
-explainable risk decisions;
-bounded agent autonomy;
-human-in-the-loop escalation;
-auditability and policy governance;
-continual-learning feedback hooks.
-Quick start
-1. Create a virtual environment
+The implementation demonstrates how a transaction can move through a structured decision pipeline:
+
+**Sense → Reason → Decide → Act → Learn**
+
+The goal is to explore a fraud-defense system that is not only capable of identifying suspicious transactions, but can also investigate supporting evidence, recommend proportionate actions and maintain an auditable decision trail.
+
+> **Research scope:** This is a research and demonstration prototype. It does not process real financial transactions or customer data, and it does not claim illustrative performance figures from the research paper as measured results. Response actions are simulated.
+
+## Architecture
+
+The framework follows a five-layer architecture.
+
+<p align="center">
+  <img src="assets/fraud-defense-architecture.svg" alt="Five-layer Agentic AI Fraud Defense architecture" width="100%">
+</p>
+
+### The five layers
+
+| Layer | Component | Responsibility |
+|---|---|---|
+| L1 | Real-Time Ingestion | Receives transaction events and associated signals. |
+| L2 | Feature & Graph Store | Builds behavioral features and maintains transaction relationships. |
+| L3 | Detection & Reasoning | Combines tabular, sequence, graph and anomaly signals. |
+| L4 | Agentic Orchestration | Coordinates triage, investigation and response agents. |
+| L5 | Governance & Risk | Enforces policy guardrails, auditability and human oversight. |
+
+### Agentic decision workflow
+
+| Stage | Function |
+|---|---|
+| **Sense** | Collects transaction information and computes behavioral features. |
+| **Reason** | Detection, triage and investigation components analyze the available evidence. |
+| **Decide** | The response agent proposes an action and governance policies evaluate it. |
+| **Act** | The prototype records the decision and updates its graph and event stores. |
+| **Learn** | Analyst feedback is recorded for future model and policy improvement workflows. |
+
+## Key capabilities
+
+### 1. Multi-signal fraud detection
+
+The detection ensemble evaluates transactions through multiple perspectives:
+
+- **Tabular scoring:** Feature-based transaction risk assessment.
+- **Sequence scoring:** Behavioral deviations across recent account activity.
+- **Graph scoring:** Suspicious relationships and connected-entity risk.
+- **Anomaly scoring:** Additional anomaly detection signal.
+- **Uncertainty estimation:** Represents uncertainty associated with the detection output.
+
+Combining these signals provides a broader assessment than relying on a single risk indicator.
+
+### 2. Agentic investigation
+
+The orchestration layer coordinates specialized agents:
+
+| Agent | Responsibility |
+|---|---|
+| Triage Agent | Ranks and routes transaction alerts. |
+| Investigator Agent | Collects historical, device and graph-related evidence. |
+| Response Agent | Proposes an appropriate transaction response. |
+
+### 3. Policy-governed response
+
+The framework supports four response actions:
+
+| Action | Description |
+|---|---|
+| `RELEASE` | Allow the transaction in the simulation. |
+| `STEP_UP` | Request additional verification. |
+| `SOFT_HOLD` | Temporarily hold for further assessment. |
+| `ESCALATE` | Route the case for higher-level review. |
+
+Governance policies constrain the available response actions and can require human review for higher-impact decisions.
+
+### 4. Transaction idempotency and conflict detection
+
+An additional engineering enhancement has been implemented in the transaction evaluation workflow.
+
+The system now handles repeated transaction submissions using transaction ID-based idempotency.
+
+- Identical transaction ID and identical payload: returns the original decision.
+- Identical transaction ID with a different payload: raises `TransactionIdConflictError`.
+- Duplicate requests do not repeat event appends, graph updates or audit writes.
+- Transaction conflicts are mapped to HTTP `409 Conflict`.
+- Failed evaluations are not cached.
+- A thread lock protects concurrent evaluations within the application instance.
+
+**Implementation limitation:** Idempotency is currently maintained in memory. It does not persist across application restarts or coordinate multiple application workers.
+
+### 5. Explainability and auditability
+
+Each transaction evaluation produces structured decision information, including:
+
+- Composite risk score.
+- Risk classification.
+- Selected response action.
+- Human-review requirement.
+- Detector scores.
+- Investigation evidence.
+- Explanation and governance information.
+- Audit record reference.
+
+Analyst feedback can also be submitted and recorded through the feedback endpoint.
+
+## Technology stack
+
+| Category | Technology |
+|---|---|
+| Programming language | Python |
+| API framework | FastAPI |
+| Data validation | Pydantic |
+| Event storage | In-memory EventStore |
+| Graph processing | TransactionGraph |
+| Detection | Modular detection ensemble |
+| Orchestration | Specialized Python agents |
+| Testing | Pytest |
+| API documentation | Swagger / OpenAPI |
+
+## Getting started
+
+### Prerequisites
+
+- Python 3.10 or later.
+- Git.
+- pip.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shweta77-byte/Agentic-AI-Fraud-Defense-Framework.git
+
+cd Agentic-AI-Fraud-Defense-Framework
+```
+
+### 2. Create a virtual environment
+
+**Windows PowerShell**
+
+```powershell
 python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+
+```bash
+python -m venv .venv
+
 source .venv/bin/activate
-# Windows: .venv\Scripts\activate
+```
 
-2. Install dependencies
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-3. Run the API
-uvicorn app.main:app --reload
+### 4. Start the API server
 
-Open:
+```bash
+python -m uvicorn app.main:app --reload
+```
 
-Swagger UI: http://127.0.0.1:8000/docs
-Health check: http://127.0.0.1:8000/health
-4. Score a transaction
-curl -X POST "http://127.0.0.1:8000/v1/transactions/evaluate" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "transaction_id": "tx-demo-001",
-    "account_id": "acct-100",
-    "merchant_id": "merchant-77",
-    "counterparty_id": "cp-22",
-    "device_id": "device-new",
-    "amount": 1250.00,
-    "currency": "USD",
-    "country": "US",
-    "channel": "RTP",
-    "timestamp": "2026-08-20T18:30:00Z",
-    "kyc_score": 0.82
-  }'
+The default local endpoints are:
 
-Demo
-Run a synthetic scenario:
+| Service | URL |
+|---|---|
+| API server | http://127.0.0.1:8000 |
+| Swagger UI | http://127.0.0.1:8000/docs |
+| Health check | http://127.0.0.1:8000/health |
 
-python -m app.demo
+If port 8000 is unavailable, use port 8001:
 
-The demo creates a normal behavioral baseline, then injects a suspicious real-time payment with a new device, high amount, and graph risk. It prints:
+```bash
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+```
 
-detector scores,
-triage decision,
-investigation evidence,
-response action,
-explanation,
-governance result,
-audit record ID.
-API endpoints
-Method	Endpoint	Purpose
-GET	/health	Health check
-POST	/v1/transactions/evaluate	Run full agentic decision loop
-POST	/v1/feedback	Submit analyst feedback / outcome
-GET	/v1/audit/{transaction_id}	Retrieve audit records
-GET	/v1/graph/account/{account_id}	Inspect graph neighborhood
-Example decision object
+## API reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Check API health. |
+| POST | `/v1/transactions/evaluate` | Evaluate a financial transaction. |
+| POST | `/v1/feedback` | Submit analyst feedback. |
+| GET | `/v1/audit/{transaction_id}` | Retrieve transaction audit records. |
+| GET | `/v1/graph/account/{account_id}` | Inspect an account's graph neighborhood. |
+
+Interactive API documentation is available through `/docs`.
+
+### Example transaction request
+
+```json
+{
+  "transaction_id": "tx-demo-001",
+  "account_id": "acct-100",
+  "merchant_id": "merchant-77",
+  "counterparty_id": "cp-22",
+  "device_id": "device-new",
+  "amount": 1250.00,
+  "currency": "USD",
+  "country": "US",
+  "channel": "RTP",
+  "timestamp": "2026-08-20T18:30:00Z",
+  "kyc_score": 0.82
+}
+```
+
+### Example decision structure
+
+```json
 {
   "transaction_id": "tx-demo-001",
   "composite_risk": 0.87,
@@ -112,30 +266,79 @@ Example decision object
   "action": "SOFT_HOLD",
   "human_review_required": true,
   "explanation": [
-    "Amount is materially above the account's recent baseline.",
-    "Transaction originated from a previously unseen device.",
-    "Counterparty neighborhood contains elevated-risk relationships."
-  ]
+    "Illustrative explanation of elevated transaction risk."
+  ],
+  "detector_scores": {},
+  "investigation": {},
+  "policy_version": "example-version",
+  "audit_id": "example-audit-id"
 }
+```
 
-Design principles
-Bounded autonomy
-The response agent cannot execute arbitrary actions. It chooses only from a policy-defined action envelope.
+This is an illustrative response structure, not a measured result from an actual evaluation.
 
-Explainability by default
-Every decision includes reasons; explanations are not an optional dashboard feature.
+### Transaction conflict response
 
-Defense in depth
-The system combines tabular, temporal, and graph signals rather than depending on one model.
+If a previously evaluated transaction ID is reused with a different payload, the API returns:
 
-Human authority
-Policy can force escalation when risk, uncertainty, amount, or action impact exceeds configurable thresholds.
+```http
+HTTP/1.1 409 Conflict
+```
 
-Auditability
-Inputs, detector scores, agent outputs, policy version, action, and feedback are logged.
+## Run the demonstration
 
-Repository layout
-agentic-fraud-defense-framework/
+Execute the synthetic scenario:
+
+```bash
+python -m app.demo
+```
+
+The demonstration establishes a normal behavioral baseline and evaluates a suspicious synthetic payment.
+
+The output includes information such as:
+
+- Detector scores.
+- Triage decision.
+- Investigation evidence.
+- Response action.
+- Explanation.
+- Governance result.
+- Audit record ID.
+
+## Testing
+
+Run the complete test suite:
+
+```bash
+python -m pytest tests/ -v
+```
+
+Run the orchestrator tests separately:
+
+```bash
+python -m pytest tests/test_orchestrator.py -v
+```
+
+### Regression coverage
+
+The test suite includes coverage for:
+
+- Low-risk transaction release.
+- Suspicious transaction handling.
+- Analyst feedback auditing.
+- Identical transaction duplicate handling.
+- Prevention of duplicate event, graph and audit side effects.
+- Transaction ID conflict detection.
+- Failed evaluation and cache behavior.
+- API endpoint idempotency and HTTP 409 mapping.
+
+**Development test status:** The latest reported development run completed with 7 passing tests in the complete test suite. Re-run the commands above to verify the current checkout.
+
+## Repository structure
+
+```text
+Agentic-AI-Fraud-Defense-Framework/
+│
 ├── app/
 │   ├── agents/
 │   ├── core/
@@ -146,34 +349,83 @@ agentic-fraud-defense-framework/
 │   ├── main.py
 │   ├── models.py
 │   └── settings.py
+│
+├── assets/
+│   ├── fraud-defense-hero.gif
+│   └── fraud-defense-architecture.svg
+│
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── EB2_NIW_PROJECT_SUMMARY.md
 │   └── MODEL_CARD.md
+│
 ├── tests/
-├── .github/workflows/
+├── .github/
+│   └── workflows/
 ├── Dockerfile
 ├── LICENSE
 ├── pyproject.toml
-└── requirements.txt
+├── requirements.txt
+└── README.md
+```
 
-Extending the prototype
-The interfaces are intentionally replaceable. Future implementations can swap in:
+## Future research and development directions
 
-XGBoost / LightGBM for tabular scoring;
-LSTM / Transformer sequence models;
-Neo4j / Amazon Neptune for graph storage;
-graph neural networks for coordinated-fraud detection;
-SHAP for local explanations;
-Kafka / Pulsar for streaming ingestion;
-Redis / Feast for online feature serving;
-MLflow for model registry and lineage;
-constrained reinforcement learning for response-policy optimization;
-federated learning for cross-institution collaboration.
-Responsible-use note
-Financial decisions can materially affect people. Before any real deployment, this prototype would require security review, privacy controls, fairness testing, model validation, regulatory review, incident response procedures, data-governance controls, and clearly defined human appeal/override processes.
+Potential future extensions include:
 
-Citation
-If you build on the academic framework, cite the original paper:
+| Area | Potential technology |
+|---|---|
+| Tabular machine learning | XGBoost, LightGBM |
+| Sequence modeling | LSTM, Transformer |
+| Graph database | Neo4j, Amazon Neptune |
+| Graph learning | Graph Neural Networks |
+| Explainability | SHAP |
+| Streaming ingestion | Kafka, Pulsar |
+| Feature serving | Redis, Feast |
+| Model lifecycle | MLflow |
+| Policy optimization | Constrained reinforcement learning |
+| Privacy-preserving collaboration | Federated learning |
 
-Biswas, B., et al. (2026). A Framework for Agentic AI-Driven Financial Fraud Detection, Investigation, and Risk Mitigation in Real-Time Payment Ecosystems. International Journal of Computer Information Systems and Industrial Management Applications, 18(3s), 1029–1040.
+These are research directions, not claims about currently implemented components.
+
+## Responsible use and limitations
+
+Financial decisions can materially affect individuals and organizations.
+
+Before real-world deployment, this prototype would require:
+
+- Security and privacy reviews.
+- Data protection and governance controls.
+- Model validation and fairness testing.
+- Regulatory and compliance review.
+- Production-grade monitoring and incident response.
+- Human appeal, override and escalation procedures.
+- Persistent storage and distributed idempotency controls.
+
+The framework is intended for research, education and demonstration—not autonomous real-world payment authorization.
+
+## Attribution and project context
+
+This repository is an extended version of the original research prototype:
+
+**Original repository:** [bbrepo/agentic-fraud-defense-framework](https://github.com/bbrepo/agentic-fraud-defense-framework)
+
+The original repository and its contributors are acknowledged for the foundational implementation and research architecture.
+
+The current repository maintains the original project context while incorporating additional engineering work, including transaction ID idempotency, conflict detection, API-level HTTP 409 handling and regression tests.
+
+Please refer to the original repository's licence and retain all applicable attribution and licensing notices when using or redistributing the work.
+
+## Research reference
+
+Biswas, B., et al. (2026). *A Framework for Agentic AI-Driven Financial Fraud Detection, Investigation, and Risk Mitigation in Real-Time Payment Ecosystems.* International Journal of Computer Information Systems and Industrial Management Applications, 18(3s), 1029–1040.
+
+---
+
+<p align="center">
+  <strong>Exploring explainable, governed and responsible agentic AI for financial security.</strong>
+</p>
+
+<p align="center">
+  <sub>Research Prototype · Agentic AI · Financial Cybersecurity · Fraud Detection</sub>
+</p>
